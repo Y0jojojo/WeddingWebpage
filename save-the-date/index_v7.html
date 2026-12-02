@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#9B7BC3">
+  <meta name="description" content="Save the date for Maia and Guillermo's wedding in Aruba on October 16, 2027.">
+  <title>Butterflyfish · Maia &amp; Guillermo</title>
+  <style>
+    :root {
+      --purple-background: #9B7BC3;
+      --yellow-card: #e4c951;
+      --purple-text: #5d1cac;
+      --olive-text: #615411;
+    }
+
+
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background: var(--purple-background);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    main {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: clamp(24px, 4vw, 48px);
+    }
+
+    article {
+      width: min(100%, 1200px);
+      min-height: min(820px, calc(100svh - 96px));
+      display: grid;
+      grid-template-columns: 39% 61%;
+      overflow: hidden;
+      border-radius: 28px;
+      background: var(--yellow-card);
+      box-shadow: 0 0 52px 8px rgba(15, 10, 21, .34), 0 0 16px 2px rgba(15, 10, 21, .2);
+    }
+
+    .portrait {
+      min-height: 620px;
+      overflow: hidden;
+      background: #071b26;
+    }
+
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* Details panel: three stacked sections, heading on top,
+       date block centered in the remaining space, fact at the bottom. */
+    .details {
+      min-height: 620px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: clamp(100px, 5vw, 64px) clamp(40px, 5vw, 64px) clamp(100px, 5vw, 64px);
+      background: var(--yellow-card);
+      color: var(--olive-text);
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0;
+      font-size: clamp(1.15rem, 2vw, 1.55rem);
+      line-height: 1.2;
+    }
+
+    h1 {
+      margin: clamp(70px, 2vw, 200px) 0 0;
+      color: var(--purple-text);
+      font-size: clamp(2.5rem, 5vw, 4.2rem);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: 1;
+    }
+
+    .date-block {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 0;
+    }
+
+    .message {
+      margin: 0 auto 0;
+      max-width: 570px;
+      font-size: clamp(1rem, 1.6vw, 1.35rem);
+      line-height: 1.45;
+    }
+
+    .date {
+      margin: 35px 0 0;
+      color: var(--purple-text);
+      font-size: clamp(1.8rem, 3.3vw, 2.65rem);
+      line-height: 1;
+    }
+
+    .place {
+      margin: 8px 0 35px;
+      color: var(--purple-text);
+      font-size: clamp(1.4rem, 2.7vw, 2.15rem);
+      line-height: 1;
+    }
+
+    .formal {
+      margin: 0 0 0;
+      font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+      line-height: 1.45;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 18px;
+      color: var(--olive-text);
+      font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+      font-weight: 700;
+      text-underline-offset: 4px;
+    }
+
+    .fact {
+      width: 100%;
+      max-width: 480px;
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      align-items: center;
+      gap: 14px;
+      color: #6A58FF;
+      text-align: center;
+    }
+
+    .arrow {
+      width: 42px;
+      height: 22px;
+      justify-self: center;
+      background: #5A5DFF;
+      clip-path: polygon(0 50%, 30% 0, 30% 38%, 100% 38%, 100% 62%, 30% 62%, 30% 100%);
+    }
+
+    .fact p {
+      margin: 0;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      font-size: clamp(.78rem, 1.2vw, 1rem);
+      line-height: 1.35;
+    }
+
+    @media (max-width: 760px) {
+      main { padding: 18px; }
+
+      article {
+        grid-template-columns: 1fr;
+        max-width: 560px;
+      }
+
+      .portrait {
+        min-height: 320px;
+        max-height: 42vh;
+      }
+
+      .details {
+        min-height: 520px;
+        justify-content: space-between;
+        padding: 36px 24px 32px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article>
+      <div class="portrait">
+        <img src="./Picture1.png" alt="Two yellow butterflyfish swimming together">
+      </div>
+
+      <section class="details" aria-label="Wedding details">
+        <div class="eyebrow-box">
+          <p class="eyebrow">Please save the date</p>
+        </div>
+        <header class="intro">
+          <h1>Maia &amp; Guillermo<br>are having a wedding!</h1>
+        </header>
+
+        <div class="date-block">
+          <p class="message">We would love for you to join us in celebration:</p>
+          <p class="date"><time datetime="2027-10-16">October 16, 2027</time></p>
+          <p class="place">Somewhere in Aruba</p>
+          <p class="formal">
+            Formal invitation to follow.<br>
+            Please visit our wedding page here &mdash; more<br>
+            details coming soon!
+          </p>
+          <a class="back" href="../index.html">Visit the wedding information page</a>
+        </div>
+
+        <div class="fact">
+          <span class="arrow" aria-hidden="true"></span>
+          <p>Did you know? You can see butterflyfish in Aruba<br>
+          if you go snorkeling&mdash;and they mate for life!</p>
+        </div>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
