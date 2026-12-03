@@ -14,7 +14,9 @@
       --olive-text: #615411;
     }
 
-
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       min-width: 320px;
@@ -29,7 +31,7 @@
       min-height: 100svh;
       display: grid;
       place-items: center;
-      padding: clamp(24px, 4vw, 48px);
+      padding: 0 clamp(24px, 4vw, 48px);
     }
 
     article {
@@ -112,19 +114,18 @@
     .place {
       margin: 8px 0 35px;
       color: var(--purple-text);
-      font-size: clamp(1.4rem, 2.7vw, 2.15rem);
+      font-size: clamp(.1rem, 2.7vw, 1.5rem);
       line-height: 1;
     }
 
     .formal {
-      margin: 0 0 0;
+      margin: 20px 0 0;
       font-size: clamp(1.05rem, 1.7vw, 1.35rem);
       line-height: 1.45;
     }
 
     .back {
       display: inline-block;
-      margin-top: 18px;
       color: var(--olive-text);
       font-size: clamp(1.05rem, 1.5vw, 1.25rem);
       font-weight: 700;
@@ -133,9 +134,9 @@
 
     .fact {
       width: 100%;
-      max-width: 480px;
+      /* max-width: 480px; */
       display: grid;
-      grid-template-columns: 48px 1fr;
+      /*grid-template-columns: 48px 1fr;*/
       align-items: center;
       gap: 14px;
       color: #6A58FF;
@@ -153,12 +154,12 @@
     .fact p {
       margin: 0;
       font-family: "Trebuchet MS", Arial, sans-serif;
-      font-size: clamp(.78rem, 1.2vw, 1rem);
+      font-size: clamp(1rem, 1.2vw, 1rem);
       line-height: 1.35;
     }
 
     @media (max-width: 760px) {
-      main { padding: 18px; }
+      main { padding: 0 18px; }
 
       article {
         grid-template-columns: 1fr;
@@ -198,21 +199,18 @@
         </header>
 
         <div class="date-block">
-          <p class="message">We would love for you to join us in celebration:</p>
+          <p class="message">We would love for you to join us in celebration</p>
           <p class="date"><time datetime="2027-10-16">October 16, 2027</time></p>
           <p class="place">Somewhere in Aruba</p>
+          <a class="back" href="../index.html">🌴Click here for more details🌴</a>
           <p class="formal">
-            Formal invitation to follow.<br>
-            Please visit our wedding page here &mdash; more<br>
-            details coming soon!
+            Formal invitation to follow
           </p>
-          <a class="back" href="../index.html">Visit the wedding information page</a>
         </div>
 
         <div class="fact">
-          <span class="arrow" aria-hidden="true"></span>
-          <p>Did you know? You can see butterflyfish in Aruba<br>
-          if you go snorkeling&mdash;and they mate for life!</p>
+          <!--<span class="arrow" aria-hidden="true"></span> -->
+          <p>Did you know? These are butterflyfish, and they mate for life! You can see Reef Buterflyfish if you go snorkeling in Aruba</p>
         </div>
       </section>
     </article>
