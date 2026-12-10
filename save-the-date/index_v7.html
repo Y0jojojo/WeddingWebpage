@@ -27,26 +27,27 @@
     }
 
     main {
-      min-height: 100vh;
-      min-height: 100svh;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
       display: grid;
       place-items: center;
-      padding: 0 clamp(24px, 4vw, 48px);
+      padding: 10svh clamp(12px, 4vw, 48px);
     }
 
     article {
-      width: min(100%, 1200px);
-      min-height: min(820px, calc(100svh - 96px));
+      width: min(92vw, 117svh);
+      aspect-ratio: 1200 / 820;
+      container-type: inline-size;
       display: grid;
       grid-template-columns: 39% 61%;
       overflow: hidden;
-      border-radius: 28px;
+      border-radius: 2.3cqw;
       background: var(--yellow-card);
-      box-shadow: 0 0 52px 8px rgba(15, 10, 21, .34), 0 0 16px 2px rgba(15, 10, 21, .2);
+      box-shadow: 0 0 4.3cqw .7cqw rgba(15, 10, 21, .34), 0 0 1.3cqw .2cqw rgba(15, 10, 21, .2);
     }
 
     .portrait {
-      min-height: 620px;
       overflow: hidden;
       background: #071b26;
     }
@@ -59,14 +60,11 @@
       object-position: center;
     }
 
-    /* Details panel: three stacked sections, heading on top,
-       date block centered in the remaining space, fact at the bottom. */
     .details {
-      min-height: 620px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: clamp(100px, 5vw, 64px) clamp(40px, 5vw, 64px) clamp(100px, 5vw, 64px);
+      padding: 5.3cqw;
       background: var(--yellow-card);
       color: var(--olive-text);
       text-align: center;
@@ -74,14 +72,14 @@
 
     .eyebrow {
       margin: 0;
-      font-size: clamp(1.15rem, 2vw, 1.55rem);
+      font-size: 2.07cqw;
       line-height: 1.2;
     }
 
     h1 {
-      margin: clamp(70px, 2vw, 200px) 0 0;
+      margin: 5.8cqw 0 0;
       color: var(--purple-text);
-      font-size: clamp(2.5rem, 5vw, 4.2rem);
+      font-size: 5.6cqw;
       font-weight: 400;
       letter-spacing: -.045em;
       line-height: 1;
@@ -98,54 +96,52 @@
     }
 
     .message {
-      margin: 0 auto 0;
+      margin: 0 auto;
       max-width: 570px;
-      font-size: clamp(1rem, 1.6vw, 1.35rem);
+      font-size: 1.8cqw;
       line-height: 1.45;
     }
 
     .date {
-      margin: 35px 0 0;
+      margin: 2.9cqw 0 0;
       color: var(--purple-text);
-      font-size: clamp(1.8rem, 3.3vw, 2.65rem);
+      font-size: 3.53cqw;
       line-height: 1;
     }
 
     .place {
-      margin: 8px 0 35px;
+      margin: .7cqw 0 2.9cqw;
       color: var(--purple-text);
-      font-size: clamp(.1rem, 2.7vw, 1.5rem);
+      font-size: 2cqw;
       line-height: 1;
     }
 
     .formal {
-      margin: 20px 0 0;
-      font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+      margin: 1.7cqw 0 0;
+      font-size: 1.8cqw;
       line-height: 1.45;
     }
 
     .back {
       display: inline-block;
       color: var(--olive-text);
-      font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+      font-size: 1.67cqw;
       font-weight: 700;
-      text-underline-offset: 4px;
+      text-underline-offset: .3cqw;
     }
 
     .fact {
       width: 100%;
-      /* max-width: 480px; */
       display: grid;
-      /*grid-template-columns: 48px 1fr;*/
       align-items: center;
-      gap: 14px;
+      gap: 1.2cqw;
       color: #6A58FF;
       text-align: center;
     }
 
     .arrow {
-      width: 42px;
-      height: 22px;
+      width: 3.5cqw;
+      height: 1.8cqw;
       justify-self: center;
       background: #5A5DFF;
       clip-path: polygon(0 50%, 30% 0, 30% 38%, 100% 38%, 100% 62%, 30% 62%, 30% 100%);
@@ -154,28 +150,12 @@
     .fact p {
       margin: 0;
       font-family: "Trebuchet MS", Arial, sans-serif;
-      font-size: clamp(1rem, 1.2vw, 1rem);
+      font-size: 1.33cqw;
       line-height: 1.35;
     }
 
     @media (max-width: 760px) {
-      main { padding: 0 18px; }
-
-      article {
-        grid-template-columns: 1fr;
-        max-width: 560px;
-      }
-
-      .portrait {
-        min-height: 320px;
-        max-height: 42vh;
-      }
-
-      .details {
-        min-height: 520px;
-        justify-content: space-between;
-        padding: 36px 24px 32px;
-      }
+      .details { padding: 4cqw; }
     }
 
     @media (prefers-reduced-motion: reduce) {
