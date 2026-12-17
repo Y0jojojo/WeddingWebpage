@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#9181a7">
+  <meta name="description" content="Save the date for Maia and Guillermo's wedding in Aruba on October 16, 2027.">
+  <title>Butterflyfish · Maia &amp; Guillermo (Font option 2: Modern Elegant)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;600&display=swap">
+  <style>
+    :root {
+      --purple-background: #9181a7;
+      --yellow-card: #dfc760;
+      --purple-text: #471584;
+      --olive-text: #3D360A;
+
+      /* Spacing inside the yellow card (cqw = % of the card's width). */
+      --card-padding-x: 10cqw;   /* left & right: between the card's side edges and the text */
+      --card-padding-y: 0cqw;    /* VERTICAL GAP: top & bottom: above "Please save the date" and below the "Did you know?" note */
+      --fact-padding: 0cqw;     /* extra left & right space for the "Did you know?" note only */
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background: var(--purple-background);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    main {
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 10svh clamp(12px, 4vw, 48px);
+    }
+
+    article {
+      width: min(92vw, 117svh);
+      aspect-ratio: 1200 / 820;
+      min-height: 0;
+      container-type: inline-size;
+      display: grid;
+      grid-template-columns: 39% 61%;
+      grid-template-rows: minmax(0, 1fr);
+      overflow: hidden;
+      border-radius: 2.3cqw;
+      background: var(--yellow-card);
+      box-shadow: 0 0 4.3cqw .7cqw rgba(15, 10, 21, .34), 0 0 1.3cqw .2cqw rgba(15, 10, 21, .2);
+    }
+
+    .portrait {
+      overflow: hidden;
+      background: #071b26;
+    }
+
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .details {
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: var(--card-padding-y) var(--card-padding-x);   /* set in :root at the top */
+      background: var(--yellow-card);
+      color: var(--olive-text);
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 7.3cqw 0 3cqw;          /* VERTICAL GAP: above and below "Please save the date" */
+      font-size: 2.07cqw;      /* SIZE: "Please save the date" */
+      line-height: 1.2;
+    }
+
+    h1 {
+      margin: 3cqw 0;        /* VERTICAL GAP: between "Please save the date" and "Maia & Guillermo" (was 5.8cqw) */
+      color: var(--purple-text);
+      font-size: 5.6cqw;       /* SIZE: fallback only. Both heading lines are auto-sized by the script to fill the width */
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: 1;          /* VERTICAL GAP: height of the "are having a wedding!" line (bigger = more air around it) */
+    }
+
+    /* Heading: "Maia & Guillermo" and "are having a wedding!" each sit in
+       their own full-width box. The script at the end of the page scales
+       each line's font so it fills its box exactly, whatever the padding. */
+    .intro {
+      width: 100%;
+      margin:0cqw ;              /* VERTICAL GAP: between the "Please save the date" line and the heading (was 5.8cqw) */
+}
+
+    .fit {
+      display: block;
+      width: 100%;
+      white-space: nowrap;
+    }
+
+    .fit-text {
+      display: inline-block;
+    }
+
+    .names {
+      line-height: 1.1;        /* VERTICAL GAP: height of the "Maia & Guillermo" line (bigger = more space before "are having a wedding!") */
+    }
+
+    /* Middle group: "We would love..." down to "Formal invitation to follow".
+       It stretches to fill the leftover height and centres its text in it, so the
+       space above and below this group is automatic, not a fixed margin. */
+    .date-block {
+      margin: 0cqw;
+      /*flex: 1;                 /* take all leftover height (set to 0 to pack everything to the top) */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center; /* centre the group vertically in that leftover height */
+      width: 100%;
+      padding: 0;              /* VERTICAL GAP: extra fixed space inside the group, e.g. 2cqw 0 */
+    }
+
+    .message {
+      margin: 3cqw auto;          /* VERTICAL GAP: first value = above and below "We would love for you to join us..." */
+      max-width: 570px;        /* fixed pixel cap on this line's width (it wraps if longer) */
+      font-size: 1.8cqw;       /* SIZE: "We would love for you to join us in celebration" */
+      line-height: 1.45;
+    }
+
+    .date {
+      margin: 0cqw 0 0;        /* VERTICAL GAP: between "We would love..." and the date (was 2.9cqw) */
+      color: var(--purple-text);
+      font-size: 3.53cqw;      /* SIZE: "October 16, 2027" */
+      line-height: 1;
+    }
+
+    .place {
+      margin: 0cqw 0 0cqw;     /* VERTICAL GAP: 1st = between the date and "Somewhere in Aruba" (was .7cqw);
+                                  3rd = between "Somewhere in Aruba" and the details link (was 2.9cqw) */
+      color: var(--purple-text);
+      font-size: 2.5cqw;         /* SIZE: "Somewhere in Aruba" */
+      line-height: 1;
+    }
+
+    .formal {
+      margin: 2cqw 0cqw 0cqw;
+      font-size: 1.5cqw;       /* SIZE: "Formal invitation to follow" */
+      line-height: 1.45;
+    }
+
+    .back {
+      margin: 0cqw 0cqw 0cqw;
+      display: inline-block;
+      color: var(--olive-text);
+      font-size: 1.67cqw;      /* SIZE: "Click here for more details" link */
+      font-weight: 700;
+      text-underline-offset: .3cqw;
+    }
+
+    .fact {
+      margin: 0cqw;
+      width: 100%;
+      display: grid;
+      align-items: center;
+      gap: 0cqw;               /* VERTICAL GAP: between the arrow and the note; only matters if the arrow is turned back on (was 1.2cqw) */
+      padding: 0 var(--fact-padding);   /* set in :root at the top */
+      color: #0300AD;
+      text-align: center;
+    }
+
+    .arrow {
+      width: 3.5cqw;
+      height: 1.8cqw;
+      justify-self: center;
+      background: #5A5DFF;
+      clip-path: polygon(0 50%, 30% 0, 30% 38%, 100% 38%, 100% 62%, 30% 62%, 30% 100%);
+    }
+
+    .fact p {
+      margin: 6cqw 0;          /* VERTICAL GAP: above and below the "Did you know?" note */
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      font-size: 1.33cqw;      /* SIZE: "Did you know?" note */
+      line-height: 1.35;
+    }
+
+    @media (max-width: 760px) {
+      .details { padding: var(--card-padding-y) calc(var(--card-padding-x) * .75); }   /* phones: 75% of the side padding */
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto; }
+    }
+
+    /* Option 2 - Modern Elegant
+       Playfair Display (high-contrast, formal display serif) + Source Sans 3 (friendly, very readable sans). */
+    /* The font sizes below replace the SIZE values above for this option. */
+    body { font-family: "Source Sans 3", Arial, sans-serif; }
+    .eyebrow { font-size: 1.5cqw; letter-spacing: .24em; text-transform: uppercase; }   /* SIZE: "Please save the date" */
+    h1 { font-family: "Playfair Display", Georgia, serif; font-weight: 500; font-size: 5.2cqw; letter-spacing: -.01em; line-height: 1.12; }   /* SIZE: fallback only (heading lines auto-fit); line-height = height of "are having a wedding!" line */
+    .message, .formal { font-size: 1.85cqw; }   /* SIZE: "We would love..." and "Formal invitation to follow" */
+    .date { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 500; font-size: 3.6cqw; }   /* SIZE: "October 16, 2027" */
+    .place { font-size: 1.5cqw; letter-spacing: .22em; text-transform: uppercase; }   /* SIZE: "Somewhere in Aruba" */
+    .back { font-weight: 600; font-size: 1.6cqw; }   /* SIZE: "Click here for more details" link */
+    .fact p { font-family: "Source Sans 3", Arial, sans-serif; font-size: 1.35cqw; }   /* SIZE: "Did you know?" note */
+
+    /* ===== LAYOUT VIEW (for designing) ================================
+       Shows every box so you can see what each spacing value changes.
+       Outlines are drawn on top and do NOT change any size or spacing.
+       TURN OFF: remove  class="debug"  from the <body class="debug"> tag below.
+         pink tint ......... the yellow card's padding (--card-padding-x / -y)
+         magenta, solid .... main blocks (.eyebrow-box, .intro, .date-block, .fact)
+         blue, dashed ...... each text element (h1, .message, .date, ...)
+         green, dashed ..... the two auto-fit heading boxes (.names, .tagline)
+         orange, dotted .... the actual width of the heading text inside them
+       ================================================================== */
+    .debug .details {
+      background:
+        linear-gradient(var(--yellow-card), var(--yellow-card)) content-box,
+        rgba(255, 0, 110, .22);
+    }
+    .debug :is(.eyebrow-box, .intro, .date-block, .fact) {
+      position: relative;
+      outline: 2px solid #d4007a;
+      outline-offset: -2px;
+    }
+    .debug :is(.eyebrow, h1, .message, .date, .place, .back, .formal, .fact p) {
+      position: relative;
+      outline: 1px dashed #0057ff;
+      outline-offset: -1px;
+    }
+    .debug :is(.names, .tagline) {
+      position: relative;
+      outline: 1px dashed #009b2f;
+      outline-offset: -1px;
+    }
+    .debug .fit-text {
+      outline: 1px dotted #ff7a00;
+    }
+    .debug :is(.eyebrow-box, .intro, .date-block, .fact, .eyebrow, h1, .message, .date, .place, .back, .formal, .fact p, .names, .tagline)::before {
+      position: absolute;
+      z-index: 5;
+      padding: 0 3px;
+      font: 600 9px/1.4 Consolas, monospace;
+      font-style: normal;
+      letter-spacing: 0;
+      text-transform: none;
+      white-space: nowrap;
+      color: #fff;
+      pointer-events: none;
+    }
+    .debug :is(.eyebrow-box, .intro, .date-block, .fact)::before { top: 0; left: 0; background: #d4007a; }
+    .debug :is(.eyebrow, h1, .message, .date, .place, .back, .formal, .fact p)::before { top: 0; right: 0; background: #0057ff; }
+    .debug :is(.names, .tagline)::before { bottom: 0; left: 0; background: #009b2f; }
+    .debug .eyebrow-box::before { content: ".eyebrow-box"; }
+    .debug .intro::before { content: ".intro"; }
+    .debug .date-block::before { content: ".date-block"; }
+    .debug .fact::before { content: ".fact"; }
+    .debug .eyebrow::before { content: ".eyebrow"; }
+    .debug h1::before { content: "h1"; }
+    .debug .names::before { content: ".names"; }
+    .debug .tagline::before { content: ".tagline"; }
+    .debug .message::before { content: ".message"; }
+    .debug .date::before { content: ".date"; }
+    .debug .place::before { content: ".place"; }
+    .debug .back::before { content: ".back"; }
+    .debug .formal::before { content: ".formal"; }
+    .debug .fact p::before { content: ".fact p"; }
+    /* ===== end of LAYOUT VIEW ===== */
+  </style>
+</head>
+<body>
+  <main>
+    <article>
+      <div class="portrait">
+        <img src="./Picture1.png" alt="Two yellow butterflyfish swimming together">
+      </div>
+
+      <section class="details" aria-label="Wedding details">
+        <div class="eyebrow-box">
+          <p class="eyebrow">Please save the date</p>
+        </div>
+        <header class="intro">
+          <h1>
+            <span class="fit names"><span class="fit-text">Maia &amp; Guillermo</span></span>
+            <span class="fit tagline"><span class="fit-text">are having a wedding!</span></span>
+          </h1>
+        </header>
+
+        <div class="date-block">
+          <p class="message">We would love for you to join us in celebration</p>
+          <p class="date"><time datetime="2027-10-16">October 16, 2027</time></p>
+          <p class="place">Somewhere in Aruba</p>
+          <p class="formal">Formal invitation to follow</p>
+          <a class="back" href="../index.html">🌴Click here for more details🌴</a>
+        </div>
+
+        <div class="fact">
+          <!--<span class="arrow" aria-hidden="true"></span> -->
+          <p>Did you know? These are butterflyfish, and they mate for life! You can see Reef Buterflyfish if you go snorkeling in Aruba</p>
+        </div>
+      </section>
+    </article>
+  </main>
+  <script>
+    // Scale each heading line (.fit) so its text spans the full width of its box.
+    // The size is set in cqw (card width), so it keeps scaling with the card,
+    // and it is recalculated whenever the box changes width (e.g. new padding).
+    (() => {
+      const fitNames = () => {
+        document.querySelectorAll('.fit').forEach((box) => {
+          const text = box.querySelector('.fit-text');
+          const card = box.closest('article');
+          if (!text || !card) return;
+          // Measure, rescale, and repeat: text width is not perfectly
+          // proportional to font size, so a few passes land it on the edge.
+          let size = 10; // cqw
+          for (let i = 0; i < 4; i++) {
+            box.style.fontSize = size.toFixed(3) + 'cqw';
+            const textWidth = text.getBoundingClientRect().width;
+            const boxWidth = box.clientWidth;
+            if (!textWidth || !boxWidth) return;
+            size = size * boxWidth / textWidth;
+          }
+          box.style.fontSize = (size * 0.995).toFixed(3) + 'cqw';
+        });
+      };
+      fitNames();
+      if (document.fonts) document.fonts.ready.then(fitNames);
+      window.addEventListener('resize', fitNames);
+      if (window.ResizeObserver) {
+        let lastWidth = 0;
+        const intro = document.querySelector('.intro');
+        if (intro) new ResizeObserver(([entry]) => {
+          const w = Math.round(entry.contentRect.width);
+          if (w !== lastWidth) { lastWidth = w; fitNames(); }
+        }).observe(intro);
+      }
+    })();
+  </script>
+</body>
+</html>
