@@ -195,6 +195,38 @@
       line-height: 1.35;
     }
 
+    /* Language switch: top-right corner of the page, outside the card. */
+    .language-switch {
+      position: fixed;
+      top: clamp(10px, 2.2svh, 22px);
+      right: clamp(12px, 2.5vw, 32px);
+      z-index: 20;
+      display: flex;
+      gap: 6px;
+      font-family: "Lato", Arial, sans-serif;
+      font-size: 13px;
+      letter-spacing: .06em;
+    }
+
+    .language-switch a {
+      padding: 5px 11px;
+      border: 1px solid rgba(255, 255, 255, .55);
+      border-radius: 999px;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .language-switch a:hover {
+      background: rgba(255, 255, 255, .15);
+    }
+
+    .language-switch a[aria-current="page"] {
+      border-color: var(--yellow-card);
+      background: var(--yellow-card);
+      color: var(--purple-text);
+      font-weight: 700;
+    }
+
     @media (max-width: 760px) {
       .details { padding: var(--card-padding-y) calc(var(--card-padding-x) * .75); }   /* phones: 75% of the side padding */
     }
@@ -283,38 +315,77 @@
   </style>
 </head>
 <body>
+  <nav class="language-switch" aria-label="Choose language">
+    <a href="?lang=en" lang="en">English</a>
+    <a href="?lang=es" lang="es">Español</a>
+  </nav>
   <main>
     <article>
       <div class="portrait">
-        <img src="./Picture1.png" alt="Two yellow butterflyfish swimming together">
+        <img src="./Picture1.png" alt="Two yellow butterflyfish swimming together" data-alt-en="Two yellow butterflyfish swimming together" data-alt-es="Dos peces mariposa amarillos nadando juntos">
       </div>
 
-      <section class="details" aria-label="Wedding details">
+      <section class="details" aria-label="Wedding details" data-aria-en="Wedding details" data-aria-es="Detalles de la boda">
         <div class="eyebrow-box">
-          <p class="eyebrow">Please save the date</p>
+          <p class="eyebrow" data-en="Please save the date" data-es="Reserva la fecha">Please save the date</p>
         </div>
         <header class="intro">
           <h1>
-            <span class="fit names"><span class="fit-text">Maia &amp; Guillermo</span></span>
-            <span class="fit tagline"><span class="fit-text">are having a wedding!</span></span>
+            <span class="fit names"><span class="fit-text" data-en="Maia &amp; Guillermo" data-es="¡Maia &amp; Guillermo">Maia &amp; Guillermo</span></span>
+            <span class="fit tagline"><span class="fit-text" data-en="are having a wedding!" data-es="van a celebrar su boda!">are having a wedding!</span></span>
           </h1>
         </header>
 
         <div class="date-block">
-          <p class="message">We would love for you to join us in celebration</p>
-          <p class="date"><time datetime="2027-10-16">October 16, 2027</time></p>
-          <p class="place">Somewhere in Aruba</p>
-          <p class="formal">Formal invitation to follow</p>
-          <a class="back" href="../index.html">🌴 Click here for more details 🌴</a>
+          <p class="message" data-en="We would love for you to join us in celebration" data-es="Nos encantaría que nos acompañes a celebrar">We would love for you to join us in celebration</p>
+          <p class="date"><time datetime="2027-10-16" data-en="October 16, 2027" data-es="16 de octubre de 2027">October 16, 2027</time></p>
+          <p class="place" data-en="Somewhere in Aruba" data-es="En algún lugar de Aruba">Somewhere in Aruba</p>
+          <p class="formal" data-en="Formal invitation to follow" data-es="La invitación formal llegará pronto">Formal invitation to follow</p>
+          <a class="back" href="../index.html" data-en="🌴 Click here for more details 🌴" data-es="🌴 Haz clic aquí para más detalles 🌴">🌴 Click here for more details 🌴</a>
         </div>
 
         <div class="fact">
           <!--<span class="arrow" aria-hidden="true"></span> -->
-          <p>Did you know? These are butterflyfish, and they mate for life! You can see Reef Buterflyfish if you go snorkeling in Aruba</p>
+          <p data-en="Did you know? These are butterflyfish, and they mate for life! You can see Reef Butterflyfish if you go snorkeling in Aruba" data-es="¿Sabías que? Estos son peces mariposa, ¡y son pareja para toda la vida! Puedes ver peces mariposa de arrecife si haces snorkel en Aruba">Did you know? These are butterflyfish, and they mate for life! You can see Reef Butterflyfish if you go snorkeling in Aruba</p>
         </div>
       </section>
     </article>
   </main>
+  <script>
+    // Language: English by default, Spanish with ?lang=es.
+    // Runs before the heading auto-fit below, so the fit uses the translated text.
+    (() => {
+      const language = new URLSearchParams(window.location.search).get("lang") === "es" ? "es" : "en";
+      document.documentElement.lang = language;
+
+      document.querySelectorAll("[data-" + language + "]").forEach((element) => {
+        element.textContent = element.getAttribute("data-" + language);
+      });
+      document.querySelectorAll("[data-alt-" + language + "]").forEach((element) => {
+        element.alt = element.getAttribute("data-alt-" + language);
+      });
+      document.querySelectorAll("[data-aria-" + language + "]").forEach((element) => {
+        element.setAttribute("aria-label", element.getAttribute("data-aria-" + language));
+      });
+
+      document.querySelectorAll(".language-switch a").forEach((link) => {
+        const linkLanguage = link.getAttribute("lang");
+        link.href = window.location.pathname + "?lang=" + linkLanguage;
+        if (linkLanguage === language) link.setAttribute("aria-current", "page");
+      });
+
+      // Keep the chosen language when going to the details page.
+      document.querySelector(".back").href = "../index.html?lang=" + language;
+
+      const switcher = document.querySelector(".language-switch");
+      switcher.setAttribute("aria-label", language === "es" ? "Elegir idioma" : "Choose language");
+      if (language === "es") {
+        document.title = "Reserva la fecha · Maia y Guillermo · 16 de octubre de 2027";
+        document.querySelector('meta[name="description"]').content =
+          "Reserva la fecha para la boda de Maia y Guillermo en Aruba, el 16 de octubre de 2027.";
+      }
+    })();
+  </script>
   <script>
     // Scale each heading line (.fit) so its text spans the full width of its box.
     // The size is set in cqw (card width), so it keeps scaling with the card,
