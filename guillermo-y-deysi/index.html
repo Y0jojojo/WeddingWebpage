@@ -135,6 +135,25 @@
       color: var(--coral);
     }
 
+    .language-switch {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 0 0 30px;
+      font-family: Arial, sans-serif;
+      font-size: .75rem;
+    }
+
+    .language-switch a {
+      color: var(--muted);
+      text-underline-offset: 4px;
+    }
+
+    .language-switch a[aria-current="page"] {
+      color: var(--coral);
+      font-weight: 700;
+    }
+
     @keyframes arrive {
       from {
         opacity: 0;
@@ -161,15 +180,49 @@
 <body>
   <main>
     <article aria-labelledby="title">
-      <p class="eyebrow">Una invitación muy especial</p>
+      <nav class="language-switch" aria-label="Elegir idioma">
+        <a href="?lang=es" lang="es">Español</a>
+        <a href="?lang=en" lang="en">English</a>
+      </nav>
+      <p class="eyebrow" data-es="Una invitación muy especial" data-en="A very special invitation">Una invitación muy especial</p>
       <h1 id="title">Guillermo<br>y Deysi</h1>
-      <p class="message">Esta invitación está hecha con mucho amor para ustedes. Todo lo que somos y la alegría de este día tan especial se lo debemos a ustedes. Gracias por estar siempre a nuestro lado y ser parte de nuestra historia.</p>
-      <p class="love">Los queremos con todo el corazón.</p>
+      <p class="message" data-es="Esta invitación está hecha con mucho amor para ustedes. Todo lo que somos y la alegría de este día tan especial se lo debemos a ustedes. Gracias por estar siempre a nuestro lado y ser parte de nuestra historia." data-en="This invitation is made with so much love for you. We owe everything we are, and the joy of this very special day, to you. Thank you for always being by our side and for being part of our story.">Esta invitación está hecha con mucho amor para ustedes. Todo lo que somos y la alegría de este día tan especial se lo debemos a ustedes. Gracias por estar siempre a nuestro lado y ser parte de nuestra historia.</p>
+      <p class="love" data-es="Los queremos con todo el corazón." data-en="We love you with all our hearts.">Los queremos con todo el corazón.</p>
       <div class="divider" aria-hidden="true">✦</div>
-      <p class="date"><time datetime="2027-10-16">16 de octubre de 2027</time></p>
+      <p class="date"><time datetime="2027-10-16" data-es="16 de octubre de 2027" data-en="October 16, 2027">16 de octubre de 2027</time></p>
       <p class="place">Aruba</p>
-      <a class="back-link" href="../index.html">Volver a la invitación</a>
+      <a class="back-link" href="../" data-es="Volver a la invitación" data-en="Back to the invitation">Volver a la invitación</a>
     </article>
   </main>
+  <script>
+    const language = new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "es";
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-" + language + "]").forEach((element) => {
+      element.textContent = element.getAttribute("data-" + language);
+    });
+
+    document.querySelectorAll(".language-switch a").forEach((link) => {
+      const linkLanguage = link.getAttribute("href").split("=")[1];
+      link.href = window.location.pathname + "?lang=" + linkLanguage;
+      if (linkLanguage === language) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+
+    document.querySelector(".back-link").href = "../?lang=" + language;
+    document.title = language === "en"
+      ? "With Love, Guillermo and Deysi"
+      : "Con mucho amor, Guillermo y Deysi";
+    document.querySelector('meta[name="description"]').content = language === "en"
+      ? "An invitation filled with love for Guillermo and Deysi."
+      : "Una invitación llena de amor para Guillermo y Deysi.";
+    document.querySelector(".language-switch").setAttribute(
+      "aria-label",
+      language === "en" ? "Choose language" : "Elegir idioma"
+    );
+  </script>
 </body>
 </html>
